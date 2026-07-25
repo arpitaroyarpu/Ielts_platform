@@ -1,0 +1,113 @@
+erDiagram
+    USER {
+      int id
+      string full_name
+      string email
+      string role
+      boolean is_active
+      timestamp created_at
+    }
+    ROLE {
+      int id
+      string name
+      string slug
+    }
+    PERMISSION {
+      int id
+      string name
+      string slug
+    }
+    IELTS_TEST {
+      int id
+      string title
+      string type
+      string difficulty_level
+      timestamp created_at
+    }
+    TEST_SECTION {
+      int id
+      int test_id
+      string type
+      int order
+      text content
+      json resources
+    }
+    QUESTION {
+      int id
+      int section_id
+      string type
+      text content
+      json options
+      json correct_answer
+      int marks
+    }
+    SUBMISSION {
+      int id
+      int user_id
+      int test_id
+      int section_id
+      json answers
+      string status
+      timestamp submitted_at
+    }
+    RESULT {
+      int id
+      int submission_id
+      float band_score
+      json details
+      timestamp created_at
+    }
+    ANNOUNCEMENT {
+      int id
+      string title
+      text body
+      string target_audience
+      int target_id
+      timestamp published_at
+    }
+    MESSAGE {
+      int id
+      int sender_id
+      int receiver_id
+      string subject
+      text body
+      timestamp created_at
+    }
+    BATCH {
+      int id
+      string name
+      date start_date
+      date end_date
+      int max_students
+      string status
+    }
+    AERO_PARAMETER {
+      int id
+      string identifier
+      string category
+      string units
+      float value
+      float min
+      float max
+      float uncertainty
+      date effective_date
+      string status
+    }
+    AERO_PARAMETER_VERSION {
+      int id
+      int parameter_id
+      json snapshot
+      string checksum
+      int previous_version_id
+      timestamp created_at
+    }
+
+    USER }o--o{ ROLE : assigned
+    ROLE ||--o{ PERMISSION : grants
+    USER ||--o{ MESSAGE : sends
+    USER ||--o{ SUBMISSION : creates
+    SUBMISSION ||--o| RESULT : yields
+    IELTS_TEST ||--o{ TEST_SECTION : contains
+    TEST_SECTION ||--o{ QUESTION : has
+    BATCH ||--o{ USER : groups
+    AERO_PARAMETER ||--o{ AERO_PARAMETER_VERSION : versions

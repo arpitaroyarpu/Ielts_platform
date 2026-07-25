@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>IELTS Platform Visual ER Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            er: {
+                useMaxWidth: true,
+                layoutDirection: 'TB'
+            }
+        });
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #0284c7;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #64748b;
+        }
+        .mermaid-container {
+            background-color: #f8fafc;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 1200px;
+        }
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            background-color: #0284c7;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background-color: #0369a1;
+        }
+        @media print {
+            .btn-container, .header p {
+                display: none;
+            }
+            body {
+                background-color: white;
+                color: black;
+                padding: 0;
+            }
+            .mermaid-container {
+                box-shadow: none;
+                background-color: white;
+                padding: 0;
+            }
+            .header h1 {
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>IELTS Platform Database Architecture</h1>
+        <p>Visual Entity Relationship Diagram (PDF Export Ready)</p>
+    </div>
+
+    <div class="mermaid-container">
+        <pre class="mermaid">
+erDiagram
+    USER ||--o| STUDENT_PROFILE : "has"
+    USER ||--o| INSTRUCTOR_PROFILE : "has"
+    USER ||--o{ TEST_ATTEMPT : "takes"
+    USER ||--o{ TEST_RESULT : "obtains"
+    USER ||--o{ ACTIVITY_LOG : "generates"
+    USER ||--o{ SUBSCRIPTION : "subscribes"
+    USER ||--o{ PAYMENT : "makes"
+    USER ||--o{ MESSAGE : "sends/receives"
+    USER ||--o{ ANNOUNCEMENT : "creates"
+    
+    ROLE ||--o{ USER : "assigned to"
+    ROLE ||--o{ PERMISSION : "has"
+    
+    BATCH ||--o{ STUDENT_PROFILE : "contains"
+    BATCH ||--o{ STUDY_MATERIAL : "shared with"
+    
+    IELTS_TEST ||--o{ TEST_SECTION : "consists of"
+    IELTS_TEST ||--o{ TEST_ATTEMPT : "attempted in"
+    IELTS_TEST ||--o{ TEST_RESULT : "graded for"
+    
+    TEST_SECTION ||--o{ QUESTION : "contains"
+    
+    QUESTION ||--o{ QUESTION : "can be parent of (Group)"
+    QUESTION ||--o{ ANSWER : "evaluated by"
+    
+    TEST_ATTEMPT ||--o{ ANSWER : "contains"
+    TEST_ATTEMPT ||--o{ SPEAKING_RECORDING : "stores"
+    TEST_ATTEMPT ||--o{ WRITING_SUBMISSION : "stores"
+    
+    TEST_RESULT ||--o{ ANSWER : "references"
+
+    USER {
+        uuid id PK
+        string email
+        string full_name
+        string role
+        boolean is_active
+    }
+
+    IELTS_TEST {
+        uuid id PK
+        string title
+        string type "Academic/General"
+        string difficulty_level
+        integer duration_minutes
+    }
+
+    TEST_SECTION {
+        uuid id PK
+        uuid test_id FK
+        string type "Listening/Reading/Writing/Speaking"
+        string title
+        json resources
+    }
+
+    QUESTION {
+        uuid id PK
+        uuid section_id FK
+        uuid parent_id FK
+        string type "MCQ/FillGap/TrueFalse"
+        json options
+        string correct_answer
+        float marks
+    }
+
+    TEST_ATTEMPT {
+        uuid id PK
+        uuid user_id FK
+        uuid test_id FK
+        string status "pending/completed"
+        datetime started_at
+        datetime completed_at
+    }
+
+    TEST_RESULT {
+        uuid id PK
+        uuid user_id FK
+        uuid test_id FK
+        float overall_band_score
+        float listening_score
+        float reading_score
+        float writing_score
+        float speaking_score
+    }
+
+    SUBSCRIPTION {
+        uuid id PK
+        uuid user_id FK
+        string plan "Monthly/Yearly"
+        string status "active/expired"
+        datetime expires_at
+    }
+
+    PAYMENT {
+        uuid id PK
+        uuid user_id FK
+        float amount
+        string currency
+        string status "completed/failed"
+        string transaction_id
+    }
+
+    BATCH {
+        uuid id PK
+        string name
+        date start_date
+        date end_date
+        string status
+    }
+
+    MESSAGE {
+        uuid id PK
+        uuid sender_id FK
+        uuid receiver_id FK
+        text content
+        boolean is_read
+    }
+    STUDENT_PROFILE {
+        uuid id PK
+        uuid user_id FK
+        string status
+        date enrolled_at
+        string batch_notes
+    }
+    INSTRUCTOR_PROFILE {
+        uuid id PK
+        uuid user_id FK
+        string expertise_area
+        text bio
+    }
+    ACTIVITY_LOG {
+        uuid id PK
+        uuid user_id FK
+        string action
+        json details
+        datetime created_at
+    }
+    ANNOUNCEMENT {
+        uuid id PK
+        uuid user_id FK
+        string title
+        text body
+        string target_audience
+        datetime published_at
+    }
+    STUDY_MATERIAL {
+        uuid id PK
+        string title
+        text description
+        string type "pdf/video/link"
+        string url
+        uuid owner_id FK
+        datetime published_at
+    }
+        </pre>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn" onclick="window.print()">Download as PDF</button>
+    </div>
+
+    <script>
+        // Ensure mermaid renders correctly before printing
+        window.onload = function() {
+            mermaid.contentLoaded();
+        };
+    </script>
+</body>
+</html>

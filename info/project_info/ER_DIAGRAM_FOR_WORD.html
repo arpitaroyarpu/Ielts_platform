@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h2 { color: #e67e22; margin-top: 30px; }
+        h3 { color: #2980b9; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f8f9fa; font-weight: bold; }
+        .diagram-box { background: #f4f4f4; border: 1px solid #ccc; padding: 20px; border-radius: 8px; font-family: monospace; white-space: pre; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>IELTS Platform - Database ER Diagram Report</h1>
+    
+    <p>This document provides the full database structure for the IELTS Platform. You can open this file in <b>Microsoft Word</b> and save it as a <b>.docx</b> file.</p>
+
+    <h2>1. Entity Relationship Overview</h2>
+    <div class="diagram-box">
+    USER ||--o| STUDENT_PROFILE
+    USER ||--o| INSTRUCTOR_PROFILE
+    USER ||--o{ TEST_RESULT
+    
+    IELTS_TEST ||--o{ TEST_SECTION
+    TEST_SECTION ||--o{ QUESTION
+    QUESTION ||--o{ ANSWER
+    TEST_RESULT ||--o{ ANSWER
+    </div>
+
+    <h2>2. Detailed Table Specifications</h2>
+
+    <h3>Table: Users</h3>
+    <table>
+        <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+        <tr><td>id</td><td>UUID (PK)</td><td>Unique identifier</td></tr>
+        <tr><td>email</td><td>String</td><td>User login email</td></tr>
+        <tr><td>full_name</td><td>String</td><td>Display name</td></tr>
+        <tr><td>role</td><td>String</td><td>Admin / Instructor / Student</td></tr>
+        <tr><td>is_active</td><td>Boolean</td><td>Account status</td></tr>
+    </table>
+
+    <h3>Table: Ielts_Tests</h3>
+    <table>
+        <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+        <tr><td>id</td><td>UUID (PK)</td><td>Unique identifier</td></tr>
+        <tr><td>title</td><td>String</td><td>Test Name</td></tr>
+        <tr><td>type</td><td>String</td><td>Academic/General</td></tr>
+        <tr><td>duration</td><td>Integer</td><td>Time in minutes</td></tr>
+    </table>
+
+    <h3>Table: Test_Sections</h3>
+    <table>
+        <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+        <tr><td>id</td><td>UUID (PK)</td><td>Unique identifier</td></tr>
+        <tr><td>test_id</td><td>UUID (FK)</td><td>Belongs to Test</td></tr>
+        <tr><td>type</td><td>String</td><td>Listening/Reading/etc.</td></tr>
+        <tr><td>resources</td><td>JSON</td><td>Audio/Passage data</td></tr>
+    </table>
+
+    <h3>Table: Questions</h3>
+    <table>
+        <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+        <tr><td>id</td><td>UUID (PK)</td><td>Unique identifier</td></tr>
+        <tr><td>section_id</td><td>UUID (FK)</td><td>Belongs to Section</td></tr>
+        <tr><td>type</td><td>String</td><td>MCQ/Fill Gap/etc.</td></tr>
+        <tr><td>marks</td><td>Float</td><td>Weight of question</td></tr>
+    </table>
+
+    <h3>Table: Test_Results</h3>
+    <table>
+        <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+        <tr><td>id</td><td>UUID (PK)</td><td>Unique identifier</td></tr>
+        <tr><td>user_id</td><td>UUID (FK)</td><td>Student who took test</td></tr>
+        <tr><td>overall_band</td><td>Float</td><td>Final IELTS Band (0-9)</td></tr>
+    </table>
+
+</body>
+</html>

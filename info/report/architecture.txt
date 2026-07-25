@@ -1,0 +1,33 @@
+IELTS Platform Architecture Overview
+Version: 1.0 · Last Updated: 2026-02-14
+
+Stack
+- Backend: Laravel (JWT auth, Eloquent, REST), Staff/Admin middleware, Cloudinary integration
+- Frontend: React (Vite), Tailwind-style UI, @dnd-kit, Papa, xlsx, react-router, SSE for real-time
+- Storage: MySQL/PostgreSQL for app data; Cloudinary for media (audio/images)
+
+Core Modules
+- Authentication & Roles: Login/Register, AdminRoute/InstructorRoute, role-based redirects
+- Admin Panel: Tests, Sections, Question Bank, Results/Analytics, Study Materials, Vocabulary, Blogs, Users, Roles & Permissions, Activity/System Logs, Settings
+- Test Builder: Passage tools, question types (MCQ, True/False, Fill Gap, Group, Writing tasks), drag-drop reorder, bulk add, edit modal
+- Student Portal: Dashboard, Test Detail (Full/Module selection), Test Taker (timer, navigation, audio/image), Results
+- Evaluation Queue: Writing/Speaking review (manual + optional AI rubric settings)
+- Messaging & Announcements: Admin/Teacher ↔ Student communication
+- Sync & Metrics: Outbound sync jobs (HTTP/file/db), retry/backoff; performance metrics endpoints
+
+Data Flow (High-level)
+1. Admin creates Test → adds Sections → adds Questions (builder/bank) → publishes
+2. Student selects Full or Module-only → takes test → submissions saved → immediate results (L/R), queued for review (W/S)
+3. Admin evaluates Writing/Speaking → results available in Student Dashboard
+4. Content (blogs/materials/vocabulary) managed via Admin
+5. System logs and metrics recorded; optional sync to external systems
+
+Real-time
+- SSE endpoint streams Parameter/Question/Test updates to subscribed clients; polling fallback via ETag
+
+Security
+- JWT-based auth; permission checks on sensitive routes; audit logs for admin actions
+
+Aero Data (Optional Extension)
+- Entities: AeroParameter, AeroParameterVersion, ChangeRequest, ChangeLog, SyncJob, Metrics
+- Use cases: bulk updates (CSV/XLSX), validation, two-step approval, publish/rollback, sync to external consumers

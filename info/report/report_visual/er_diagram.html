@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>IELTS Platform · ER Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose', er: { useMaxWidth: true, layoutDirection: 'TB' } });
+    </script>
+    <style>
+        body { background-color: #ffffff; color: #1e293b; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #0284c7; margin-bottom: 8px; }
+        .header p { color: #64748b; margin: 0; }
+        .mermaid-container { background-color: #f8fafc; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); width: 100%; max-width: 1200px; }
+        .legend { margin-top: 20px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+        .btn-container { margin-top: 20px; display: flex; gap: 12px; }
+        .btn { background-color: #0284c7; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
+        .btn:hover { background-color: #0369a1; }
+        @media print { .btn-container, .header p { display: none; } body { padding: 0; } .mermaid-container, .legend { box-shadow: none; background-color: #fff; } .header h1 { color: #000; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>IELTS Platform · Entity Relationship Diagram</h1>
+        <p>Version: 1.0 · Last Updated: 2026-02-14</p>
+    </div>
+    <div class="mermaid-container">
+<pre class="mermaid">
+erDiagram
+    USER ||--o| STUDENT_PROFILE : "has"
+    USER ||--o| INSTRUCTOR_PROFILE : "has"
+    USER ||--o{ TEST_ATTEMPT : "takes"
+    USER ||--o{ TEST_RESULT : "obtains"
+    USER ||--o{ ACTIVITY_LOG : "generates"
+    USER ||--o{ MESSAGE : "sends/receives"
+    USER ||--o{ ANNOUNCEMENT : "creates"
+    ROLE ||--o{ USER : "assigned to"
+    ROLE ||--o{ PERMISSION : "has"
+    IELTS_TEST ||--o{ TEST_SECTION : "consists of"
+    TEST_SECTION ||--o{ QUESTION : "contains"
+    QUESTION ||--o{ QUESTION : "parent of (Group)"
+    TEST_ATTEMPT ||--o{ ANSWER : "contains"
+    TEST_RESULT ||--o{ ANSWER : "references"
+
+    USER {
+        uuid id PK
+        string email
+        string full_name
+        string role
+        boolean is_active
+    }
+    ROLE {
+        uuid id PK
+        string name
+        string slug
+    }
+    PERMISSION {
+        uuid id PK
+        string name
+        string slug
+    }
+    STUDENT_PROFILE {
+        uuid id PK
+        uuid user_id FK
+        string status
+        date enrolled_at
+    }
+    INSTRUCTOR_PROFILE {
+        uuid id PK
+        uuid user_id FK
+        string expertise_area
+    }
+    IELTS_TEST {
+        uuid id PK
+        string title
+        string type "Academic/General"
+        integer duration_minutes
+    }
+    TEST_SECTION {
+        uuid id PK
+        uuid test_id FK
+        string type "Listening/Reading/Writing/Speaking"
+        string title
+        json resources
+    }
+    QUESTION {
+        uuid id PK
+        uuid section_id FK
+        uuid parent_id FK
+        string type "MCQ/FillGap/TrueFalse/Writing"
+        json options
+        string correct_answer
+        float marks
+    }
+    TEST_ATTEMPT {
+        uuid id PK
+        uuid user_id FK
+        uuid test_id FK
+        string status "pending/completed"
+        datetime started_at
+        datetime completed_at
+    }
+    ANSWER {
+        uuid id PK
+        uuid attempt_id FK
+        uuid question_id FK
+        json value
+        float awarded_marks
+    }
+    TEST_RESULT {
+        uuid id PK
+        uuid user_id FK
+        uuid test_id FK
+        float overall_band_score
+        float listening_score
+        float reading_score
+        float writing_score
+        float speaking_score
+    }
+    ACTIVITY_LOG {
+        uuid id PK
+        uuid user_id FK
+        string action
+        json details
+        datetime created_at
+    }
+    ANNOUNCEMENT {
+        uuid id PK
+        uuid user_id FK
+        string title
+        text body
+        datetime published_at
+    }
+    MESSAGE {
+        uuid id PK
+        uuid sender_id FK
+        uuid receiver_id FK
+        text content
+        boolean is_read
+    }
+</pre>
+        <div class="legend">
+            <strong>Legend</strong>
+            <ul>
+                <li>PK/FK annotated in fields; relationships shown with crow’s foot notation</li>
+                <li>Cardinality: one-to-one, one-to-many, self-relations for grouped questions</li>
+                <li>TestAttempt binds Answers; TestResult aggregates scores</li>
+            </ul>
+        </div>
+    </div>
+    <div class="btn-container">
+        <button class="btn" onclick="window.print()">Download as PDF</button>
+    </div>
+</body>
+</html>

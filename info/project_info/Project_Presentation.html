@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IELTSPro Platform – Project Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-dark: #020617;
+      --bg-panel: #0f172a;
+      --bg-light: #f9fafb;
+      --text-dark: #111827;
+      --text-light: #f9fafb;
+      --primary: #4f46e5;
+      --secondary: #6366f1;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #020617 0, #020617 35%, #020617 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow:
+        0 40px 80px rgba(15, 23, 42, 0.8),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    header {
+      padding: 20px 32px;
+      background: radial-gradient(circle at top left, #4f46e5 0, #1e293b 40%, #020617 100%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header .title-block h1 {
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    header .title-block p {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #cbd5f5;
+    }
+
+    header .meta {
+      text-align: right;
+      font-size: 12px;
+      color: #cbd5f5;
+    }
+
+    header .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(129, 140, 248, 0.6);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .slides {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 520px;
+    }
+
+    nav {
+      background: radial-gradient(circle at top, #020617 0, #020617 60%, #020617 100%);
+      border-right: 1px solid rgba(30, 64, 175, 0.6);
+      padding: 20px 16px;
+      overflow-y: auto;
+    }
+
+    nav h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-bottom: 12px;
+    }
+
+    .slide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slide-list button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: #e5e7eb;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .slide-list button span.index {
+      font-size: 11px;
+      opacity: 0.7;
+      margin-right: 6px;
+    }
+
+    .slide-list button:hover {
+      background: rgba(30, 64, 175, 0.3);
+      border-color: rgba(129, 140, 248, 0.7);
+    }
+
+    .slide-list button.active {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border-color: rgba(191, 219, 254, 0.8);
+      color: #f9fafb;
+      transform: translateX(2px);
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.6);
+    }
+
+    main {
+      background: radial-gradient(circle at top left, #111827 0, #020617 52%, #020617 100%);
+      padding: 24px 28px 26px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 24px 28px 26px 28px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(12px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .slide h1 {
+      font-size: 26px;
+      margin-bottom: 14px;
+      color: #e5e7eb;
+    }
+
+    .slide h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #e5e7eb;
+    }
+
+    .slide p.lead {
+      font-size: 14px;
+      color: #cbd5f5;
+      margin-bottom: 18px;
+      max-width: 640px;
+    }
+
+    .slide ul {
+      list-style: disc;
+      padding-left: 20px;
+      color: #e5e7eb;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .slide ul li {
+      margin-bottom: 6px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: flex-start;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    .card h3 {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+
+    .chip.primary {
+      border-color: rgba(129, 140, 248, 0.85);
+      background: rgba(55, 65, 194, 0.8);
+    }
+
+    .ui-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ui-window {
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, #020617 0, #020617 52%, #020617 100%);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 10px 10px 12px 10px;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.7);
+    }
+
+    .ui-window-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .ui-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .ui-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.8);
+    }
+
+    .ui-title {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .ui-layout {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .ui-sidebar {
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ui-sidebar-pill {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(55, 65, 81, 0.85);
+    }
+
+    .ui-sidebar-pill.active {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+    }
+
+    .ui-main {
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 64, 175, 0.5));
+      padding: 8px 9px;
+    }
+
+    .ui-band {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: #cbd5f5;
+    }
+
+    .ui-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(22, 163, 74, 0.5);
+      font-size: 10px;
+    }
+
+    .ui-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ui-card {
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 6px 7px;
+    }
+
+    .ui-card-title {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.9);
+      margin-bottom: 5px;
+      width: 80%;
+    }
+
+    .ui-card-meta {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(75, 85, 99, 0.9);
+      width: 60%;
+    }
+
+    .ui-pills-row {
+      margin-top: 6px;
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .ui-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 9px;
+      color: #e5e7eb;
+    }
+
+    .footer-nav {
+      position: absolute;
+      right: 24px;
+      bottom: 18px;
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      color: #9ca3af;
+      align-items: center;
+    }
+
+    .footer-nav button {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: #e5e7eb;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .footer-nav button:hover {
+      background: rgba(79, 70, 229, 0.8);
+      border-color: rgba(191, 219, 254, 0.9);
+    }
+
+    .slide-index {
+      position: absolute;
+      left: 28px;
+      bottom: 20px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6b7280;
+    }
+
+    @media (max-width: 960px) {
+      .deck {
+        border-radius: 20px;
+      }
+      .slides {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+      .slide {
+        padding-bottom: 50px;
+      }
+      .footer-nav {
+        right: 16px;
+      }
+      .slide-index {
+        left: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" data-slide-deck>
+    <header>
+      <div class="title-block">
+        <div class="tag">IELTS Preparation Platform</div>
+        <h1>IELTSPro Platform – Project Overview</h1>
+        <p>A full‑stack web application for structured IELTS practice and analytics.</p>
+      </div>
+      <div class="meta">
+        <div><strong>Student:</strong> Your Name</div>
+        <div><strong>Supervisor:</strong> Supervisor Name</div>
+        <div><strong>Department:</strong> CSE / IT</div>
+      </div>
+    </header>
+
+    <div class="slides">
+      <nav>
+        <h2>Slide Outline</h2>
+        <ul class="slide-list">
+          <li><button type="button" data-slide-link="1" class="active"><span><span class="index">01</span> Title</span></button></li>
+          <li><button type="button" data-slide-link="2"><span><span class="index">02</span> Introduction</span></button></li>
+          <li><button type="button" data-slide-link="3"><span><span class="index">03</span> Significance</span></button></li>
+          <li><button type="button" data-slide-link="4"><span><span class="index">04</span> Objectives</span></button></li>
+          <li><button type="button" data-slide-link="5"><span><span class="index">05</span> Methodology</span></button></li>
+          <li><button type="button" data-slide-link="6"><span><span class="index">06</span> Workflow</span></button></li>
+          <li><button type="button" data-slide-link="7"><span><span class="index">07</span> Architecture</span></button></li>
+          <li><button type="button" data-slide-link="8"><span><span class="index">08</span> Student Features</span></button></li>
+          <li><button type="button" data-slide-link="9"><span><span class="index">09</span> Admin Features</span></button></li>
+          <li><button type="button" data-slide-link="10"><span><span class="index">10</span> Materials & Blog</span></button></li>
+          <li><button type="button" data-slide-link="11"><span><span class="index">11</span> Results</span></button></li>
+          <li><button type="button" data-slide-link="12"><span><span class="index">12</span> Interface Demo</span></button></li>
+          <li><button type="button" data-slide-link="13"><span><span class="index">13</span> Limitations</span></button></li>
+          <li><button type="button" data-slide-link="14"><span><span class="index">14</span> Future Work</span></button></li>
+          <li><button type="button" data-slide-link="15"><span><span class="index">15</span> Conclusion</span></button></li>
+        </ul>
+      </nav>
+
+      <main>
+        <section class="slide active" data-slide="1">
+          <h2>IELTSPro Platform – Smart IELTS Preparation & Practice System</h2>
+          <p class="lead">
+            A modern web platform to support structured IELTS practice, resources, and analytics.
+          </p>
+          <ul>
+            <li>Presented by: [Your Name] – [ID]</li>
+            <li>Department: [Department Name]</li>
+            <li>Supervisor: [Supervisor Name]</li>
+            <li>Date: [Presentation Date]</li>
+          </ul>
+          <div class="slide-index">01 • TITLE</div>
+        </section>
+
+        <section class="slide" data-slide="2">
+          <h2>Introduction & Background</h2>
+          <p class="lead">
+            Why an IELTS preparation platform is needed in the first place.
+          </p>
+          <ul>
+            <li>IELTS is essential for study, migration, and work abroad.</li>
+            <li>Students mostly use random PDFs, YouTube, and offline coaching.</li>
+            <li>Problems: unstructured practice, no central tracking, limited feedback.</li>
+            <li>Need for a centralized, data‑driven IELTS practice platform.</li>
+          </ul>
+          <div class="slide-index">02 • INTRODUCTION</div>
+        </section>
+
+        <section class="slide" data-slide="3">
+          <h2>Significance of the Work</h2>
+          <p class="lead">
+            The project brings coaching‑center style practice into a scalable web application.
+          </p>
+          <ul>
+            <li>Brings coaching‑center style practice into a modern web app.</li>
+            <li>Serves students, instructors, and admins in one system.</li>
+            <li>Uses data and automation to reduce manual checking and scale usage.</li>
+            <li>Can be adopted by institutes and online academies.</li>
+          </ul>
+          <div class="slide-index">03 • SIGNIFICANCE</div>
+        </section>
+
+        <section class="slide" data-slide="4">
+          <h2>Project Objectives</h2>
+          <p class="lead">
+            Clear primary and secondary objectives for the IELTSPro platform.
+          </p>
+          <ul>
+            <li>Primary objectives: build a full‑stack IELTS preparation platform.</li>
+            <li>Support complete test lifecycle: create → take → evaluate → analyze.</li>
+            <li>Secondary objectives: provide study materials, vocabulary bank, and blogs.</li>
+            <li>Implement role‑based access control for Student, Instructor, Admin.</li>
+            <li>Deliver a responsive, user‑friendly interface.</li>
+          </ul>
+          <div class="slide-index">04 • OBJECTIVES</div>
+        </section>
+
+        <section class="slide" data-slide="5">
+          <h2>Methodology & Tech Stack</h2>
+          <p class="lead">
+            Technologies and tools used to implement the platform.
+          </p>
+          <ul>
+            <li>Backend: Laravel 11 (PHP) REST APIs with JWT authentication.</li>
+            <li>Database: MySQL, normalized up to Third Normal Form (3NF).</li>
+            <li>Frontend: React + Vite, React Router, Axios.</li>
+            <li>Styling: Tailwind‑style utility classes for modern UI.</li>
+            <li>Tools: Git & GitHub, VS Code, XAMPP, phpMyAdmin.</li>
+          </ul>
+          <div class="slide-index">05 • METHODOLOGY</div>
+        </section>
+
+        <section class="slide" data-slide="6">
+          <h2>System Workflow</h2>
+          <p class="lead">
+            High‑level flow covering students, instructors, and admins.
+          </p>
+          <ul>
+            <li>User registers or logs in and receives a JWT token.</li>
+            <li>Student flow: view dashboard, attempt tests, view scores and analytics.</li>
+            <li>Instructor flow: create tests, sections, and questions.</li>
+            <li>Admin flow: manage users, batches, study materials, blogs, and logs.</li>
+            <li>All actions communicate via secure JSON REST APIs.</li>
+          </ul>
+          <div class="slide-index">06 • WORKFLOW</div>
+        </section>
+
+        <section class="slide" data-slide="7">
+          <h2>Architecture Overview</h2>
+          <p class="lead">
+            Layered architecture with clear separation of concerns.
+          </p>
+          <ul>
+            <li>Presentation layer: React Single Page Application.</li>
+            <li>API layer: Laravel controllers for auth, tests, materials, blogs, results.</li>
+            <li>Data layer: MySQL with Eloquent models and relationships.</li>
+            <li>Core tables: users, roles, tests, sections, questions, answers, results.</li>
+            <li>Follows MVC pattern with clear separation of concerns.</li>
+          </ul>
+          <div class="slide-index">07 • ARCHITECTURE</div>
+        </section>
+
+        <section class="slide" data-slide="8">
+          <h2>Key Features – Student Module</h2>
+          <p class="lead">
+            Features focused on learners taking and reviewing IELTS practice tests.
+          </p>
+          <ul>
+            <li>IELTS‑style practice tests for Listening, Reading, Writing, Speaking prompts.</li>
+            <li>Timed tests with automatic saving of answers.</li>
+            <li>Ability to start, resume, and submit attempts safely.</li>
+            <li>Results view with band score estimation and attempt history.</li>
+            <li>Access to study materials, vocabulary bank, and IELTS blog.</li>
+          </ul>
+          <div class="slide-index">08 • STUDENT FEATURES</div>
+        </section>
+
+        <section class="slide" data-slide="9">
+          <h2>Key Features – Admin & Instructor</h2>
+          <p class="lead">
+            Administrative and teaching tools built into the platform.
+          </p>
+          <ul>
+            <li>Manage students, instructors, and batches or groups.</li>
+            <li>Configure roles and permissions for secure access.</li>
+            <li>Create and manage study materials and vocabulary items.</li>
+            <li>Publish and edit blog posts with images, categories, and status.</li>
+            <li>View activity logs and basic usage analytics.</li>
+          </ul>
+          <div class="slide-index">09 • ADMIN FEATURES</div>
+        </section>
+
+        <section class="slide" data-slide="10">
+          <h2>Study Materials & Blog</h2>
+          <p class="lead">
+            Supporting content that surrounds the core test experience.
+          </p>
+          <ul>
+            <li>Study Materials & Resources: PDFs, videos, audio, and external links.</li>
+            <li>Filters by material type and category for quick access.</li>
+            <li>Access buttons to open resources in a new tab or player.</li>
+            <li>IELTS Preparation Blog with categories and search.</li>
+            <li>Blog list cards showing images, excerpts, author, and read time.</li>
+          </ul>
+          <div class="slide-index">10 • MATERIALS & BLOG</div>
+        </section>
+
+        <section class="slide" data-slide="11">
+          <h2>Results & Achievements</h2>
+          <p class="lead">
+            What has been successfully implemented in the current version.
+          </p>
+          <ul>
+            <li>Fully working practice test flow from creation to result view.</li>
+            <li>Implemented student‑facing study materials and blog with images.</li>
+            <li>Secure JWT authentication and protected routes for different roles.</li>
+            <li>System ready for pilot deployment in an institute or coaching centre.</li>
+          </ul>
+          <div class="slide-index">11 • RESULTS</div>
+        </section>
+
+        <section class="slide" data-slide="12">
+          <h2>Interface Demonstration</h2>
+          <p class="lead">
+            High‑level look and feel of the main application screens.
+          </p>
+          <ul>
+            <li>Student dashboard showing upcoming tests and recent scores.</li>
+            <li>Practice test interface with timers and question navigation.</li>
+            <li>Study Materials & Resources page with filters and access buttons.</li>
+            <li>Admin screens for managing materials and blog posts.</li>
+          </ul>
+          <div class="ui-grid">
+            <div class="ui-window">
+              <div class="ui-window-header">
+                <div class="ui-dots">
+                  <div class="ui-dot"></div>
+                  <div class="ui-dot"></div>
+                  <div class="ui-dot"></div>
+                </div>
+                <div class="ui-title">Student Dashboard</div>
+              </div>
+              <div class="ui-layout">
+                <div class="ui-sidebar">
+                  <div class="ui-sidebar-pill active"></div>
+                  <div class="ui-sidebar-pill"></div>
+                  <div class="ui-sidebar-pill"></div>
+                  <div class="ui-sidebar-pill"></div>
+                </div>
+                <div class="ui-main">
+                  <div class="ui-band">
+                    <span>Band Progress</span>
+                    <span class="ui-badge">Active</span>
+                  </div>
+                  <div class="ui-cards">
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ui-window">
+              <div class="ui-window-header">
+                <div class="ui-dots">
+                  <div class="ui-dot"></div>
+                  <div class="ui-dot"></div>
+                  <div class="ui-dot"></div>
+                </div>
+                <div class="ui-title">Study Materials</div>
+              </div>
+              <div class="ui-layout">
+                <div class="ui-sidebar">
+                  <div class="ui-sidebar-pill active"></div>
+                  <div class="ui-sidebar-pill"></div>
+                  <div class="ui-sidebar-pill"></div>
+                </div>
+                <div class="ui-main">
+                  <div class="ui-band">
+                    <span>All Types</span>
+                    <span class="ui-badge">Filters</span>
+                  </div>
+                  <div class="ui-cards">
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ui-window">
+              <div class="ui-window-header">
+                <div class="ui-dots">
+                  <div class="ui-dot"></div>
+                  <div class="ui-dot"></div>
+                  <div class="ui-dot"></div>
+                </div>
+                <div class="ui-title">Blog & Tips</div>
+              </div>
+              <div class="ui-layout">
+                <div class="ui-sidebar">
+                  <div class="ui-sidebar-pill active"></div>
+                  <div class="ui-sidebar-pill"></div>
+                  <div class="ui-sidebar-pill"></div>
+                  <div class="ui-sidebar-pill"></div>
+                </div>
+                <div class="ui-main">
+                  <div class="ui-band">
+                    <span>Latest Articles</span>
+                    <span class="ui-badge">Grammar</span>
+                  </div>
+                  <div class="ui-cards">
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                    <div class="ui-card">
+                      <div class="ui-card-title"></div>
+                      <div class="ui-card-meta"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-index">12 • INTERFACE</div>
+        </section>
+
+        <section class="slide" data-slide="13">
+          <h2>Limitations & Challenges</h2>
+          <p class="lead">
+            Current constraints and technical challenges faced during development.
+          </p>
+          <ul>
+            <li>Speaking and Writing evaluation still mainly manual or semi‑automatic.</li>
+            <li>No payment, subscription, or live‑class integration yet.</li>
+            <li>Limited real‑time collaboration features such as chat or video sessions.</li>
+            <li>Challenges: database design, test resume logic, secure media handling.</li>
+          </ul>
+          <div class="slide-index">13 • LIMITATIONS</div>
+        </section>
+
+        <section class="slide" data-slide="14">
+          <h2>Future Work & Enhancements</h2>
+          <p class="lead">
+            Planned improvements and long‑term vision for the platform.
+          </p>
+          <ul>
+            <li>AI‑assisted evaluation for Writing and Speaking modules.</li>
+            <li>Advanced analytics for strengths, weaknesses, and recommendations.</li>
+            <li>Multi‑tenant architecture for multiple institutes.</li>
+            <li>Cloud deployment with load balancing and caching.</li>
+            <li>PWA or mobile app and gamification features.</li>
+          </ul>
+          <div class="slide-index">14 • FUTURE WORK</div>
+        </section>
+
+        <section class="slide" data-slide="15">
+          <h2>Conclusion & Q&amp;A</h2>
+          <p class="lead">
+            Final summary of the project and its impact.
+          </p>
+          <ul>
+            <li>Developed a complete IELTS preparation platform with tests and resources.</li>
+            <li>Integrates structured practice, analytics, and admin management.</li>
+            <li>Provides a strong foundation for real‑world deployment and future AI features.</li>
+            <li>Thank you for your attention. Questions?</li>
+          </ul>
+          <div class="slide-index">15 • CONCLUSION</div>
+        </section>
+
+        <div class="footer-nav">
+          <button type="button" data-prev>&larr; Previous</button>
+          <button type="button" data-next>Next &rarr;</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const deck = document.querySelector('[data-slide-deck]');
+      if (!deck) return;
+
+      const slides = Array.from(deck.querySelectorAll('[data-slide]'));
+      const links = Array.from(deck.querySelectorAll('[data-slide-link]'));
+      const prevBtn = deck.querySelector('[data-prev]');
+      const nextBtn = deck.querySelector('[data-next]');
+
+      let current = 0;
+
+      function setActive(index) {
+        if (index < 0 || index >= slides.length) return;
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+        });
+        links.forEach((btn, i) => {
+          btn.classList.toggle('active', i === index);
+        });
+        current = index;
+      }
+
+      links.forEach((btn, i) => {
+        btn.addEventListener('click', () => setActive(i));
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          const next = current - 1 < 0 ? slides.length - 1 : current - 1;
+          setActive(next);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const next = (current + 1) % slides.length;
+          setActive(next);
+        });
+      }
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+          event.preventDefault();
+          const next = (current + 1) % slides.length;
+          setActive(next);
+        }
+        if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+          event.preventDefault();
+          const next = current - 1 < 0 ? slides.length - 1 : current - 1;
+          setActive(next);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

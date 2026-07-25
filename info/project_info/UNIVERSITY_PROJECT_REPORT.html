@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Project Report - Practice IELTS Platform</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --text-color: #1f2937;
+            --bg-color: #ffffff;
+        }
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--bg-color);
+            padding: 60px 80px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            margin-top: 35px;
+            font-size: 1.5em;
+        }
+        h3 {
+            color: #374151;
+            margin-top: 25px;
+        }
+        p, li {
+            font-size: 1.1em;
+            text-align: justify;
+        }
+        .meta-info {
+            text-align: center;
+            margin-bottom: 50px;
+            font-style: italic;
+            color: #4b5563;
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .print-btn:hover {
+            background: #1d4ed8;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #e5e7eb;
+            margin: 40px 0;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                width: 100%;
+                max-width: none;
+                padding: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            h2 {
+                break-after: avoid;
+            }
+            section {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">Print Report / Save as PDF</button>
+
+    <div class="container">
+        <header>
+            <h1>University Project Report</h1>
+            <p style="font-size: 1.3em; font-weight: 500;">Interactive IELTS Practice Platform with Automated Assessment</p>
+        </header>
+
+        <div class="meta-info">
+            <p><strong>Student Name:</strong> Arpita Roy</p>
+            <p><strong>Department:</strong> MIT</p>
+            <p><strong>Submission Date:</strong> February 16, 2026</p>
+        </div>
+
+        <section>
+            <h2>1. Abstract</h2>
+            <p>The Interactive IELTS Practice Platform is a full-stack web application designed to simulate the real IELTS examination environment. Built using <strong>React.js</strong> and <strong>Laravel 11</strong>, the platform provides automated scoring for Listening and Reading modules, and integrated assessment tools for Writing and Speaking. The system aims to bridge the gap between self-study and formal classroom training by providing real-time feedback and detailed performance analytics.</p>
+        </section>
+
+        <section>
+            <h2>2. Introduction</h2>
+            <p>The International English Language Testing System (IELTS) is a high-stakes exam where preparation often requires expensive tutoring. This project aims to democratize IELTS preparation by providing a scalable, accessible, and automated practice environment. The primary focus is on accuracy in scoring, standard-compliant navigation, and a modern user interface.</p>
+        </section>
+
+        <section>
+            <h2>3. Literature Review & Motivation</h2>
+            <p>Most existing platforms either lack real-time interaction or fail to follow the official IELTS module sequence (Listening-Reading-Writing-Speaking). The motivation for this project was to create a "professional-grade" tool that follows international standards while handling complex data structures like nested question groups and dynamic timing.</p>
+        </section>
+
+        <section>
+            <h2>4. Methodology & Technology Stack</h2>
+            
+            <h3>4.1 Frontend Architecture</h3>
+            <ul>
+                <li><strong>React.js 18:</strong> Chosen for its component-based architecture and efficient DOM updates.</li>
+                <li><strong>Tailwind CSS:</strong> Used for rapid, responsive UI development.</li>
+                <li><strong>Redux Toolkit:</strong> Implemented for global state management (User authentication, test state).</li>
+            </ul>
+
+            <h3>4.2 Backend Architecture</h3>
+            <ul>
+                <li><strong>Laravel 11:</strong> Utilized for its robust REST API capabilities, Eloquent ORM, and built-in security features.</li>
+                <li><strong>MySQL 8.0:</strong> Selected for relational data integrity and complex query performance.</li>
+                <li><strong>Cloudinary:</strong> Integrated for secure media storage (Listening audio and Speaking recordings).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>5. System Design</h2>
+            <h3>5.1 Database Design (ER Diagram)</h3>
+            <p>The system uses a relational schema with core entities including User, IeltsTest, TestSection, Question, and TestResult. A unique "Question Grouping" logic was implemented to handle IELTS's multi-part question structures.</p>
+
+            <h3>5.2 Key Algorithms</h3>
+            <ul>
+                <li><strong>IELTS Band Scoring:</strong> A custom backend algorithm converts raw scores to the 0-9 band scale, implementing the standard 0.5 increment rounding rule (e.g., 6.25 -> 6.5).</li>
+                <li><strong>Time Calculation:</strong> Real-time tracking of practiced hours with absolute value handling to prevent negative duration errors.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>6. Implementation Highlights</h2>
+            <h3>6.1 Professional Navigation</h3>
+            <p>The interface was redesigned to strictly follow the official IELTS sequence:</p>
+            <ol>
+                <li><strong>Listening</strong> (4 Sections)</li>
+                <li><strong>Reading</strong> (3 Passages)</li>
+                <li><strong>Writing</strong> (2 Tasks)</li>
+                <li><strong>Speaking</strong> (3 Parts)</li>
+            </ol>
+
+            <h3>6.2 Real-time Feedback</h3>
+            <p>Integrated a Student Dashboard that visualizes performance trends using interactive charts, helping students identify weak modules immediately.</p>
+        </section>
+
+        <section>
+            <h2>7. Challenges & Solutions</h2>
+            <ul>
+                <li><strong>Autoplay Restrictions:</strong> Modern browsers block auto-playing audio. This was solved by implementing a user-triggered start mechanism with a small initialization delay in React's useEffect.</li>
+                <li><strong>UI Overlap:</strong> Fixed layout issues in the Admin Test Builder where long question-type labels were overlapping by implementing a responsive flex-container design.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>8. Testing & Quality Assurance</h2>
+            <p>The project underwent rigorous testing including unit testing for scoring logic, responsiveness testing across devices, and version control management using Git to ensure a clean deployment to the main branch.</p>
+        </section>
+
+        <section>
+            <h2>9. Future Enhancements</h2>
+            <ul>
+                <li><strong>AI Scoring:</strong> Integration of Large Language Models (LLMs) for automated Writing and Speaking assessment.</li>
+                <li><strong>Live Mock Tests:</strong> Socket.io integration for synchronized batch-wise mock exams.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>10. Conclusion</h2>
+            <p>The project successfully meets all its initial objectives. It provides a stable, professional, and accurate environment for IELTS aspirants. The combination of Laravel's security and React's interactivity makes it a viable solution for educational institutions.</p>
+        </section>
+
+        <hr>
+        <footer style="text-align: center; font-size: 0.9em; color: #6b7280;">
+            <p>Generated for Academic Submission &copy; 2026</p>
+        </footer>
+    </div>
+
+</body>
+</html>

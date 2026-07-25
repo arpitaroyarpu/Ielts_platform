@@ -1,0 +1,15 @@
+flowchart TD
+    extStudent([Student]):::ext -->|Select Test / Submit| sys[IELTS Platform]
+    extTeacher([Teacher]):::ext -->|Manage Content / Evaluate| sys
+    extAdmin([Admin]):::ext -->|Configure / Approve / Monitor| sys
+    sys -->|Results / Announcements| extStudent
+    sys -->|Messages| extTeacher
+    sys -->|Notifications| extAdmin
+
+    db[(Database)]:::store
+    cloud[(Cloudinary Media)]:::store
+    sys --> db
+    sys --> cloud
+
+    classDef ext fill:#e8f5e9,stroke:#2e7d32,color:#2e7d32
+    classDef store fill:#e0f2f1,stroke:#00695c,color:#004d40

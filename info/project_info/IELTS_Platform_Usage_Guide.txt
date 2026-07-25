@@ -1,0 +1,117 @@
+# IELTS Platform: Admin, Teacher & Student Usage Guide
+Version: 1.3 · Last Updated: 2026-02-14
+
+এই গাইডটি Admin/Teacher প্যানেলের সর্বশেষ আপডেট অনুযায়ী লেখা হয়েছে। Full IELTS Test এবং Single/Partial Module উভয় ক্ষেত্রে প্রশ্ন এন্ট্রি, ম্যানেজমেন্ট এবং স্টুডেন্ট অভিজ্ঞতা বিস্তারিতভাবে ব্যাখ্যা করা হয়েছে।
+
+## কী নতুন (Recent Updates)
+- Admin প্যানেল মোবাইল রেসপনসিভ: Sidebar এখন মোবাইলে overlay হিসেবে খুলে/বন্ধ হয় এবং body scroll লক হয়।
+- Breadcrumbs ক্লিনআপ: বারবার “Builder” দেখানো বন্ধ; “Builder” তে ক্লিক করলে সরাসরি **IELTS Tests** পেজে যায়।
+- Navbar ভিজিবিলিটি: Public/user পেজে Navbar দেখা যায়; /admin ও /instructor এর নিজস্ব লেআউট আছে।
+- Role-based redirect ঠিক করা: Admin → /admin/dashboard, Instructor → /instructor/dashboard, Student → /dashboard।
+- TestBuilder এডিট ফিক্স: প্রশ্নের edit (pen) বাটনে ক্লিক করলে modal ওপেন হয়।
+- Question Bank/Sections স্থিতিশীল: Bulk add, reorder এবং গ্রুপ প্রশ্ন সাপোর্ট।
+- Cloudinary অডিও ফরম্যাট সাপোর্ট: mp3, wav, m4a, mpeg, mp4, webm, aac, mpga।
+- Admin Users ফর্মে Password eye toggle এবং পরিষ্কার validation error toast।
+
+---
+
+## ১) নতুন টেস্ট তৈরি (Create New Test)
+- Admin Dashboard → **IELTS Tests**।
+- **+ Create New Test** ক্লিক করুন।
+- **Test Title** দিন (যেমন: “IELTS Academic Mock Test #101”).
+- **Test Type**: Academic বা General।
+- **Initial Section** (ঐচ্ছিক): শুরুতে কোনো মডিউল auto-create করতে চাইলে সিলেক্ট করুন।
+
+## ২) টেস্ট ম্যানেজমেন্ট (Tests, Sections, Question Bank)
+- **IELTS Tests**: সব টেস্ট লিস্ট, সার্চ/ফিল্টার, build/preview।
+- **Sections**: প্রতিটি টেস্টের module-ভিত্তিক সেকশন (Listening/Reading/Writing/Speaking) যোগ/এডিট/অর্ডার।
+- **Question Bank**: গ্লোবাল রিপোজিটরি—প্রশ্ন সার্চ, bulk অপারেশন, reuse। টেস্টের সেকশনে প্রশ্ন অ্যাসাইন করুন।
+
+## ৩) TestBuilder ব্যবহার
+- Builder route: /admin/tests/builder/:testId
+- Breadcrumbs: Home › Tests › Builder › {Test Title}. “Builder” ক্লিক করলে **IELTS Tests** এ ফিরে যাবে।
+- প্রশ্ন টাইপ: Multiple Choice (MCQ), True/False, Fill Gap, Group (Question Set), Writing Tasks।
+- Edit/Modal: লিস্ট আইটেমের edit আইকনে ক্লিক করলে modal ওপেন হয়।
+- Drag & Drop: প্রশ্ন reorder সাপোর্ট।
+- Bulk Add: **Bulk Add** দিয়ে একসাথে একাধিক প্রশ্ন যোগ করতে পারবেন।
+- Passage টুলস (Reading/Speaking transcript):
+  - Alignment: left/center/right/justify
+  - Font Size: Small/Base/Large/XL
+  - Line Height: Normal/Relaxed/Loose
+  - Preview/Edit টগল
+
+## ৪) Listening রিসোর্স
+- অডিও ফাইল আপলোড/লিংক যোগ করুন।
+- সাপোর্টেড ফরম্যাট: mp3, wav, m4a, mpeg, mp4, webm, aac, mpga।
+- Cloudinary লিংকও কাজ করে (auto-detect)।
+
+## ৫) Reading সেকশন
+- **Add Passage** দিয়ে প্যাসেজ টেক্সট যোগ করুন।
+- প্যাসেজের অধীনে MCQ/True-False/Fill Gap/Matching প্রশ্ন যোগ করুন।
+- Preview মোডে প্যাসেজ সুন্দরভাবে দেখা যায়; Edit মোডে টেক্সট পরিবর্তন করা যায়।
+
+## ৬) Writing সেকশন
+- সাধারণত ২টি টাস্ক (Task 1, Task 2)।
+- Prompt লিখে দিন; সাবমিশনগুলো **Evaluation Queue** তে যায় শিক্ষক চেকের জন্য।
+
+## ৭) Single/Partial Test
+- শুধুমাত্র একটি module (যেমন Reading) অ্যাসাইন করলে সেটি Partial হিসেবে ধরা হয়।
+- Full Test: Listening → Reading → Writing ধারাবাহিকভাবে।
+- Partial Test: শুধুমাত্র সিলেক্টেড module।
+
+---
+
+# Student Participation Guide
+
+## Login & Dashboard
+- লগইন করার পর **Dashboard** এ সর্বশেষ টেস্ট, প্রোগ্রেস বার, ঘোষণা ও মেসেজ দেখা যায়।
+- Navbar পাবলিক/স্টুডেন্ট পেজে দৃশ্যমান; টেস্ট নেওয়ার সময় প্রয়োজনীয় কন্ট্রোলগুলো ফোকাসে থাকে।
+
+## Module Selection
+- টেস্ট ডিটেইল পেজে:
+  1) **Full IELTS Test**
+  2) **Specific Module (e.g., Reading Only)**
+
+## Navigation চলাকালীন
+- উপরে **Timer**।
+- প্রশ্ন লিস্ট থেকে যেকোনো প্রশ্নে দ্রুত যাওয়া যায়।
+- **Save & Next**: Full টেস্টে একটি মডিউল শেষ হলে পরবর্তী মডিউলে যায়।
+- **Audio Controls (Listening)**: Play/Pause, ভলিউম কন্ট্রোল; Cloudinary ফরম্যাটগুলো সাপোর্টেড (mp3, wav, m4a, mpeg, mp4, webm, aac, mpga)।
+- **Reading View**: Passage aligned/justified এবং পরিষ্কার টাইপোগ্রাফি; প্রশ্নের উত্তর inline।
+- **Writing Tasks**: Task 1/2 এ উত্তর লিখে সাবমিট করলে **Evaluation Queue** তে যায় instructor review এর জন্য।
+
+## Submission & Result
+- সময় শেষ হলে অটো সাবমিট।
+- **Reading/Listening**: সাথে সাথে ফলাফল/ব্যান্ড স্কোর।
+- **Writing**: শিক্ষক রিভিউ শেষে ড্যাশবোর্ডে রেজাল্ট।
+
+## Messages & Announcements
+- **Student Messages** এবং **Announcements** সেকশন থেকে শিক্ষক/অ্যাডমিনের কমিউনিকেশন দেখা যায়।
+
+## Troubleshooting
+- অডিও না বাজলে: ইন্টারনেট/ভলিউম/ব্রাউজার permissions চেক করুন; Cloudinary লিংক ঠিক আছে কি না যাচাই করুন।
+- পেজ লেআউট সমস্যা: মোবাইলে sidebar overlay; প্রয়োজনে ব্যাকড্রপে ট্যাপ করে বন্ধ করুন।
+- Role/Redirect সমস্যা: Admin → /admin/dashboard, Instructor → /instructor/dashboard, Student → /dashboard।
+
+---
+
+# Admin Users Management
+- Admin → **Admin Users**।
+- **Add New Admin** modal:
+  - Full Name, Email, Role (optional), Password (eye toggle), Phone Number।
+  - Validation error হলে নির্দিষ্ট মেসেজ দেখায়।
+
+# Roles & Permissions
+- **Roles & Permissions** পেজ থেকে রোল তৈরি ও পারমিশন অ্যাসাইন করা যায়।
+- Admin ইউজারদের রোল sync করা যায় (Super Admin ইত্যাদি)।
+
+# UI/UX Notes
+- মোবাইলে sidebar overlay; backdrop ট্যাপ করলে বন্ধ হয়।
+- body scroll লক করা হয় sidebar খোলা থাকলে; কন্টেন্ট নিজস্ব area-তে smooth scroll হয়।
+
+# Support
+- Contact: admin@ielts.com
+- Docs depend on UI in: frontend/src/pages/admin/TestBuilder.jsx, IELTS Tests, Sections, Question Bank।
+
+---
+এই ডকুমেন্টটি প্ল্যাটফর্মের চলমান আপডেট অনুযায়ী পরিবর্তিত হয়। প্রয়োজন হলে আরও সেকশন/ভিজ্যুয়াল উদাহরণ যোগ করা হবে।

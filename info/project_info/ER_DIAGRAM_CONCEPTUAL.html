@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>IELTS Platform - Entity Relationship Diagram (Conceptual Design)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            er: {
+                useMaxWidth: true,
+                layoutDirection: 'TB',
+                entityPadding: 15
+            }
+        });
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #1e293b;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+        .header h1 {
+            color: #0c4a6e;
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+        }
+        .header p {
+            color: #475569;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .diagram-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 1300px;
+        }
+        .legend {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1000px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        .legend-icon {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+        .btn-print {
+            margin-top: 40px;
+            background-color: #0284c7;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+        }
+        .btn-print:hover {
+            background-color: #0369a1;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        @media print {
+            .btn-print { display: none; }
+            body { padding: 0; }
+            .diagram-container { border: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Entity-Relationship Diagram (ERD)</h1>
+        <p>This diagram represents the conceptual design of the IELTS Platform, focusing on Entities, their Attributes, and the logical Relationships between them, independent of physical database implementation.</p>
+    </div>
+
+    <div class="diagram-container">
+        <pre class="mermaid">
+erDiagram
+    %% Core User & Identity Entities
+    USER {
+        string full_name
+        string email
+        string password
+        string role
+        boolean is_active
+    }
+    
+    ROLE {
+        string name
+        string slug
+        string description
+    }
+    
+    PERMISSION {
+        string name
+        string slug
+    }
+
+    %% Academic & Testing Entities
+    IELTS_TEST {
+        string title
+        string module_type
+        string level
+        integer time_limit
+    }
+
+    TEST_SECTION {
+        string title
+        string type
+        text instructions
+        json resources
+    }
+
+    QUESTION {
+        text content
+        string type
+        json options
+        text explanation
+        float points
+    }
+
+    %% Performance & Submission Entities
+    TEST_ATTEMPT {
+        datetime started_at
+        datetime finished_at
+        string status
+    }
+
+    ANSWER {
+        text user_input
+        boolean is_correct
+        float score
+    }
+
+    %% Organizational Entities
+    BATCH {
+        string name
+        date start_date
+        date end_date
+    }
+
+    STUDENT_PROFILE {
+        string phone
+        float target_score
+        date enrollment_date
+    }
+
+    %% Relationships
+    USER ||--o{ ROLE : "assigned"
+    ROLE ||--o{ PERMISSION : "grants"
+    
+    USER ||--o| STUDENT_PROFILE : "identifies"
+    BATCH ||--o{ STUDENT_PROFILE : "enrolls"
+    
+    IELTS_TEST ||--o{ TEST_SECTION : "composed_of"
+    TEST_SECTION ||--o{ QUESTION : "contains"
+    QUESTION ||--o{ QUESTION : "grouped_under"
+    
+    USER ||--o{ TEST_ATTEMPT : "performs"
+    IELTS_TEST ||--o{ TEST_ATTEMPT : "evaluated_via"
+    
+    TEST_ATTEMPT ||--o{ ANSWER : "records"
+    QUESTION ||--o{ ANSWER : "receives"
+        </pre>
+    </div>
+
+    <div class="legend">
+        <div class="legend-item"><div class="legend-icon" style="background: #0284c7;"></div> <strong>||--o{</strong> One-to-Many</div>
+        <div class="legend-item"><div class="legend-icon" style="background: #0284c7;"></div> <strong>||--o|</strong> One-to-One</div>
+        <div class="legend-item"><div class="legend-icon" style="background: #0284c7;"></div> <strong>PK / FK</strong> Primary / Foreign Keys</div>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">Export to PDF</button>
+
+</body>
+</html>

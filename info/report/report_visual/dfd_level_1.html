@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>IELTS Platform · DFD Level 1</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+    </script>
+    <style>
+        body { background-color: #ffffff; color: #1e293b; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #0284c7; margin-bottom: 8px; }
+        .header p { color: #64748b; margin: 0; }
+        .mermaid-container { background-color: #f8fafc; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); width: 100%; max-width: 1200px; }
+        .legend { margin-top: 20px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+        .btn-container { margin-top: 20px; display: flex; gap: 12px; }
+        .btn { background-color: #0284c7; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
+        .btn:hover { background-color: #0369a1; }
+        @media print { .btn-container, .header p { display: none; } body { padding: 0; } .mermaid-container, .legend { box-shadow: none; background-color: #fff; } .header h1 { color: #000; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>IELTS Platform · DFD Level 1</h1>
+        <p>Version: 1.0 · Last Updated: 2026-02-14</p>
+    </div>
+    <div class="mermaid-container">
+<pre class="mermaid">
+flowchart LR
+    extStudent([Student]):::ext
+    extTeacher([Teacher]):::ext
+    extAdmin([Admin]):::ext
+
+    subgraph System[IELTS Platform]
+        TM[Test Management]
+        QB[Question Builder]
+        Taker[Test Taker]
+        Eval[Evaluation Queue]
+        Res[Results & Analytics]
+        Msg[Messages & Announcements]
+    end
+
+    db[(Application DB)]:::store
+    cloud[(Cloudinary Media)]:::store
+
+    extAdmin --> TM
+    TM --> db
+
+    extTeacher --> QB
+    QB --> db
+    QB --> cloud
+
+    extStudent --> Taker
+    Taker --> db
+    Taker --> cloud
+
+    Eval --> db
+    Res --> db
+    Msg --> db
+
+    Res --> extStudent
+    Msg --> extStudent
+    Res --> extAdmin
+
+    classDef ext fill:#e8f5e9,stroke:#2e7d32,color:#2e7d32
+    classDef store fill:#e0f2f1,stroke:#00695c,color:#004d40
+</pre>
+        <div class="legend">
+            <strong>Legend</strong>
+            <ul>
+                <li>Sub-processes: Test Management, Question Builder, Test Taker, Evaluation, Results, Messaging</li>
+                <li>Data stores: Application DB (structured data), Cloudinary Media (binary assets)</li>
+                <li>External entities: Student, Teacher, Admin</li>
+            </ul>
+        </div>
+    </div>
+    <div class="btn-container">
+        <button class="btn" onclick="window.print()">Download as PDF</button>
+    </div>
+</body>
+</html>

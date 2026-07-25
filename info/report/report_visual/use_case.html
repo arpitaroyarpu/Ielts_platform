@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>IELTS Platform · Use Case Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+    </script>
+    <style>
+        body { background-color: #ffffff; color: #1e293b; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #0284c7; margin-bottom: 8px; }
+        .header p { color: #64748b; margin: 0; }
+        .mermaid-container { background-color: #f8fafc; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); width: 100%; max-width: 1200px; }
+        .legend { margin-top: 20px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+        .btn-container { margin-top: 20px; display: flex; gap: 12px; }
+        .btn { background-color: #0284c7; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; }
+        .btn:hover { background-color: #0369a1; }
+        @media print { .btn-container, .header p { display: none; } body { padding: 0; } .mermaid-container, .legend { box-shadow: none; background-color: #fff; } .header h1 { color: #000; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>IELTS Platform · Use Case Diagram</h1>
+        <p>Version: 1.0 · Last Updated: 2026-02-14</p>
+    </div>
+    <div class="mermaid-container">
+        <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UML Use Case Diagram">
+            <defs>
+                <style>
+                    .actor { stroke:#2e7d32; fill:none; }
+                    .usecase { fill:#e8eaf6; stroke:#3f51b5; }
+                    .boundary { fill:#f8fafc; stroke:#e2e8f0; }
+                    .label { fill:#1e293b; font-family: Inter, Arial, sans-serif; font-size:14px; }
+                    .legend-label { fill:#64748b; font-family: Inter, Arial, sans-serif; font-size:13px; }
+                    .solid { stroke:#424242; }
+                    .dashed { stroke:#424242; stroke-dasharray:6 6; }
+                </style>
+                <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#424242"/>
+                </marker>
+            </defs>
+
+            <!-- System Boundary -->
+            <rect x="240" y="60" width="920" height="660" class="boundary" rx="8" ry="8"/>
+            <text x="250" y="85" class="label">IELTS Platform (System Boundary)</text>
+
+            <!-- Actors -->
+            <!-- Student -->
+            <circle cx="120" cy="140" r="22" class="actor"/>
+            <line x1="120" y1="162" x2="120" y2="210" class="actor"/>
+            <line x1="90" y1="175" x2="150" y2="175" class="actor"/>
+            <line x1="120" y1="210" x2="95" y2="245" class="actor"/>
+            <line x1="120" y1="210" x2="145" y2="245" class="actor"/>
+            <text x="80" y="270" class="label">Student</text>
+
+            <!-- Teacher -->
+            <circle cx="120" cy="360" r="22" class="actor"/>
+            <line x1="120" y1="382" x2="120" y2="430" class="actor"/>
+            <line x1="90" y1="395" x2="150" y2="395" class="actor"/>
+            <line x1="120" y1="430" x2="95" y2="465" class="actor"/>
+            <line x1="120" y1="430" x2="145" y2="465" class="actor"/>
+            <text x="80" y="490" class="label">Teacher</text>
+
+            <!-- Admin -->
+            <circle cx="120" cy="580" r="22" class="actor"/>
+            <line x1="120" y1="602" x2="120" y2="650" class="actor"/>
+            <line x1="90" y1="615" x2="150" y2="615" class="actor"/>
+            <line x1="120" y1="650" x2="95" y2="685" class="actor"/>
+            <line x1="120" y1="650" x2="145" y2="685" class="actor"/>
+            <text x="85" y="710" class="label">Admin</text>
+
+            <!-- Use Cases (ellipses) -->
+            <!-- Student use cases -->
+            <ellipse cx="480" cy="150" rx="120" ry="30" class="usecase"/>
+            <text x="430" y="155" class="label">Take Test</text>
+
+            <ellipse cx="480" cy="230" rx="120" ry="30" class="usecase"/>
+            <text x="425" y="235" class="label">View Results</text>
+
+            <ellipse cx="480" cy="310" rx="120" ry="30" class="usecase"/>
+            <text x="440" y="315" class="label">Messaging</text>
+
+            <!-- Teacher use cases -->
+            <ellipse cx="700" cy="150" rx="130" ry="30" class="usecase"/>
+            <text x="645" y="155" class="label">Build Questions</text>
+
+            <ellipse cx="700" cy="230" rx="150" ry="30" class="usecase"/>
+            <text x="620" y="235" class="label">Evaluate Writing/Speaking</text>
+
+            <ellipse cx="700" cy="310" rx="120" ry="30" class="usecase"/>
+            <text x="665" y="315" class="label">Announcements</text>
+
+            <!-- Admin use cases -->
+            <ellipse cx="950" cy="150" rx="120" ry="30" class="usecase"/>
+            <text x="900" y="155" class="label">Manage Tests</text>
+
+            <ellipse cx="950" cy="230" rx="140" ry="30" class="usecase"/>
+            <text x="885" y="235" class="label">Manage Users/Roles</text>
+
+            <ellipse cx="950" cy="310" rx="160" ry="30" class="usecase"/>
+            <text x="865" y="315" class="label">Aero Parameter Updates</text>
+
+            <ellipse cx="950" cy="390" rx="120" ry="30" class="usecase"/>
+            <text x="895" y="395" class="label">Approve Changes</text>
+
+            <ellipse cx="950" cy="470" rx="120" ry="30" class="usecase"/>
+            <text x="890" y="475" class="label">Publish & Sync</text>
+
+            <!-- Associations (solid arrows) -->
+            <!-- Student associations -->
+            <line x1="150" y1="170" x2="360" y2="150" class="solid" marker-end="url(#arrow)"/>
+            <line x1="150" y1="180" x2="360" y2="230" class="solid" marker-end="url(#arrow)"/>
+            <line x1="150" y1="190" x2="360" y2="310" class="solid" marker-end="url(#arrow)"/>
+
+            <!-- Teacher associations -->
+            <line x1="150" y1="390" x2="560" y2="150" class="solid" marker-end="url(#arrow)"/>
+            <line x1="150" y1="400" x2="560" y2="230" class="solid" marker-end="url(#arrow)"/>
+            <line x1="150" y1="410" x2="560" y2="310" class="solid" marker-end="url(#arrow)"/>
+            <line x1="150" y1="420" x2="360" y2="310" class="solid" marker-end="url(#arrow)"/>
+
+            <!-- Admin associations -->
+            <line x1="150" y1="605" x2="830" y2="150" class="solid" marker-end="url(#arrow)"/>
+            <line x1="150" y1="615" x2="830" y2="230" class="solid" marker-end="url(#arrow)"/>
+            <line x1="150" y1="625" x2="810" y2="310" class="solid" marker-end="url(#arrow)"/>
+            <line x1="150" y1="635" x2="830" y2="390" class="solid" marker-end="url(#arrow)"/>
+            <line x1="150" y1="645" x2="830" y2="470" class="solid" marker-end="url(#arrow)"/>
+
+            <!-- include / extend (dashed) -->
+            <line x1="950" y1="260" x2="950" y2="370" class="dashed" marker-end="url(#arrow)"/>
+            <text x="960" y="315" class="legend-label">«include»</text>
+
+            <line x1="950" y1="420" x2="950" y2="530" class="dashed" marker-end="url(#arrow)"/>
+            <text x="960" y="475" class="legend-label">«extend»</text>
+        </svg>
+        <div class="legend">
+            <strong>Legend</strong>
+            <ul>
+                <li>Actor: stick figure outside system boundary</li>
+                <li>Use Case: ellipse inside system boundary</li>
+                <li>System Boundary: rounded rectangle enclosing use cases</li>
+                <li>Association: solid arrow; «include» / «extend»: dashed arrow with label</li>
+            </ul>
+        </div>
+    </div>
+    <div class="btn-container">
+        <button class="btn" onclick="window.print()">Download as PDF</button>
+    </div>
+</body>
+</html>

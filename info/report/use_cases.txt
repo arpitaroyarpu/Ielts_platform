@@ -1,0 +1,28 @@
+Use Cases (Admin, Teacher, Student)
+Version: 1.0 · Last Updated: 2026-02-14
+
+Admin
+- Create/Update/Delete Tests
+- Manage Sections (add/edit/order/resources)
+- Manage Question Bank (import/export/bulk add/delete)
+- Evaluate Writing/Speaking; publish results
+- Manage Users/Roles/Permissions
+- Post Announcements; send Messages
+- View Analytics; Activity/System Logs; Settings
+
+Teacher
+- Build/curate questions; maintain content quality
+- Evaluate student submissions; add feedback
+- Communicate with students via Messages/Announcements
+
+Student
+- Browse tests; choose Full or specific Module
+- Take tests with timer & navigation; submit answers
+- View immediate L/R results; receive W/S evaluations later
+- Read announcements; message instructors
+
+Aero Data Management (Optional)
+- Propose bulk parameter updates (CSV/XLSX)
+- Validate changes; submit for approval
+- Approve/Reject critical changes; publish versions
+- Rollback to previous versions; audit trail review
